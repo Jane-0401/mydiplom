@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Constant xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="6bd0a316-1259-4dd0-af8d-21e90a071c82">
+  <producedTypes>
+    <managerType typeId="418a5e61-d11c-4f53-a615-2227d298cedb" valueTypeId="63a9330b-848d-4031-bbcd-28562cc1f8de"/>
+    <valueManagerType typeId="fc4da528-a3b9-4b9d-b419-37d3d03e4059" valueTypeId="4a822ea5-4022-4a61-9e87-8e0fb23b231f"/>
+    <valueKeyType typeId="9e6b5599-6fdf-4fd0-8061-e5578d269932" valueTypeId="287a1a92-db2e-4f47-9d26-050e4b4801f9"/>
+  </producedTypes>
+  <name>ВКМ_НоменклатураРаботыСпециалиста</name>
+  <synonym>
+    <key>ru</key>
+    <value>Номенклатура работы специалиста</value>
+  </synonym>
+  <type>
+    <types>CatalogRef.Номенклатура</types>
+  </type>
+  <useStandardCommands>true</useStandardCommands>
+  <minValue xsi:type="core:UndefinedValue"/>
+  <maxValue xsi:type="core:UndefinedValue"/>
+  <dataLockControlMode>Managed</dataLockControlMode>
+</mdclass:Constant>

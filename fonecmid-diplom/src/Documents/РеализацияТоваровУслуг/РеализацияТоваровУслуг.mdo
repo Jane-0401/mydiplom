@@ -405,4 +405,19 @@
       <fullTextSearch>Use</fullTextSearch>
     </attributes>
   </tabularSections>
+  <templates uuid="f4c8ac5a-40d5-4f15-bac3-f98b6293dfb2">
+    <name>ПФ_MXL_АктОбУслугах</name>
+    <synonym>
+      <key>ru</key>
+      <value>Акт об услугах</value>
+    </synonym>
+  </templates>
+  <templates uuid="00a06779-6d20-4d35-94d7-1a7ac311ce8d">
+    <name>ПФ_DOC_АктОбУслугах</name>
+    <synonym>
+      <key>ru</key>
+      <value>Акт об услугах WORD</value>
+    </synonym>
+    <templateType>BinaryData</templateType>
+  </templates>
 </mdclass:Document>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="6edb83ed-faae-4b86-b13c-42329275d048">
+  <producedTypes>
+    <objectType typeId="f80d39eb-2816-4228-a71b-4343ce773659" valueTypeId="a02e5418-4cc3-40e8-a1dc-89e43223e237"/>
+    <refType typeId="173a88a9-246b-47ad-8d4a-48e13cca1767" valueTypeId="0e16f836-470a-438b-93c8-24ef6264118e"/>
+    <selectionType typeId="fc5eb863-6ac1-413b-ba23-cf62c6584648" valueTypeId="19aeb3d0-1329-4fa1-ac12-1d4d3cb01bf3"/>
+    <listType typeId="0997c014-a63d-42f4-bd68-bdff25fbfcb2" valueTypeId="41c6a798-9547-4eaa-908d-3b118c622b26"/>
+    <managerType typeId="13434f47-8f70-46bb-81a7-9d5b2dde6264" valueTypeId="92fab5a8-612e-4636-bf17-e099000bca5e"/>
+  </producedTypes>
+  <name>ВКМ_УведомленияТелеграмБоту</name>
+  <synonym>
+    <key>ru</key>
+    <value>Уведомления телеграм боту</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>Use</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <levelCount>2</levelCount>
+  <foldersOnTop>true</foldersOnTop>
+  <codeType>String</codeType>
+  <codeAllowedLength>Variable</codeAllowedLength>
+  <defaultPresentation>AsDescription</defaultPresentation>
+  <editType>InDialog</editType>
+  <choiceMode>BothWays</choiceMode>
+  <attributes uuid="0f8a3bd3-834a-47e5-a9b6-7875c8a106ad">
+    <name>ТекстСообщения</name>
+    <synonym>
+      <key>ru</key>
+      <value>Текст сообщения</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers/>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:StringValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+</mdclass:Catalog>

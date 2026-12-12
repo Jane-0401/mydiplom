@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Constant xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="4282eb85-e326-4855-b5ee-6702b7a228b4">
+  <producedTypes>
+    <managerType typeId="c47b8851-9e70-43b9-a4aa-8fb8ad40d395" valueTypeId="15ba5eeb-b386-43ab-9566-e10c6e4071f5"/>
+    <valueManagerType typeId="b41f83ed-7521-4796-8d87-104ea904591a" valueTypeId="79afa434-ca54-4ed7-91af-e64e102f3d1b"/>
+    <valueKeyType typeId="63a6ab86-9d13-4361-9524-90573b71af11" valueTypeId="895aec08-054b-4975-9f65-a084de7d9a0b"/>
+  </producedTypes>
+  <name>ВКМ_ИдентификаторГруппыТелеграм</name>
+  <synonym>
+    <key>ru</key>
+    <value>Идентификатор группы телеграм</value>
+  </synonym>
+  <type>
+    <types>String</types>
+    <stringQualifiers>
+      <length>14</length>
+    </stringQualifiers>
+  </type>
+  <useStandardCommands>true</useStandardCommands>
+  <minValue xsi:type="core:UndefinedValue"/>
+  <maxValue xsi:type="core:UndefinedValue"/>
+  <dataLockControlMode>Managed</dataLockControlMode>
+</mdclass:Constant>

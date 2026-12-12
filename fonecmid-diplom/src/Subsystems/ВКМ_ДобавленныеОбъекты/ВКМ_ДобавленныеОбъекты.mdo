@@ -11,4 +11,10 @@
   <content>Document.ВКМ_ОбслуживаниеКлиента</content>
   <content>Constant.ВКМ_НоменклатураРаботыСпециалиста</content>
   <content>Constant.ВКМ_НоменклатураАбонентскаяПлата</content>
+  <content>Constant.ВКМ_ИдентификаторГруппыТелеграм</content>
+  <content>CommonModule.ВКМ_Телеграм</content>
+  <content>Constant.ВКМ_ТелеграмТокенБота</content>
+  <content>Catalog.ВКМ_УведомленияТелеграмБоту</content>
+  <content>CommonModule.ВКМ_УведомленияВТелеграм</content>
+  <content>ScheduledJob.ВКМ_ОтправкаУведомленийТелеграм</content>
 </mdclass:Subsystem>

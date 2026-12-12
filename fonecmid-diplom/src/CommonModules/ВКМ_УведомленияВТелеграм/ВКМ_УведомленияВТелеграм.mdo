@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="db946a98-466e-45ed-83bc-20d1f0eb46d6">
+  <name>ВКМ_УведомленияВТелеграм</name>
+  <synonym>
+    <key>ru</key>
+    <value>Уведомления в телеграм</value>
+  </synonym>
+  <server>true</server>
+  <serverCall>true</serverCall>
+</mdclass:CommonModule>

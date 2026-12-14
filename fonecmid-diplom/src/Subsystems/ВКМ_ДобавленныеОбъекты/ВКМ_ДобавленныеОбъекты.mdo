@@ -19,4 +19,5 @@
   <content>ScheduledJob.ВКМ_ОтправкаУведомленийТелеграм</content>
   <content>DataProcessor.ВКМ_МассовоеСозданиеРеализации</content>
   <content>CommonModule.ВКМ_МассовоеСозданиеДокументаРеализацииВызовСервера</content>
+  <content>Role.ВКМ_МассовоеСозданиеДокументовРеализацииТоваровИУслуг</content>
 </mdclass:Subsystem>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="e5bd0595-fed1-46b4-a672-d14f5c2ec604">
+  <name>ВКМ_МассовоеСозданиеДокументаРеализацииВызовСервера</name>
+  <synonym>
+    <key>ru</key>
+    <value>Массовое создание документа реализации</value>
+  </synonym>
+  <server>true</server>
+  <serverCall>true</serverCall>
+</mdclass:CommonModule>

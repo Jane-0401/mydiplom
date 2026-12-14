@@ -17,4 +17,6 @@
   <content>Catalog.ВКМ_УведомленияТелеграмБоту</content>
   <content>CommonModule.ВКМ_УведомленияВТелеграм</content>
   <content>ScheduledJob.ВКМ_ОтправкаУведомленийТелеграм</content>
+  <content>DataProcessor.ВКМ_МассовоеСозданиеРеализации</content>
+  <content>CommonModule.ВКМ_МассовоеСозданиеДокументаРеализацииВызовСервера</content>
 </mdclass:Subsystem>

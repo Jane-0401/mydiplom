@@ -38,4 +38,12 @@
   <content>Document.ВКМ_ВыплатаЗарплаты</content>
   <content>Document.ВКМ_ГрафикОтпусков</content>
   <content>Role.ВКМ_НачислениеЗарплаты</content>
+  <content>Report.ВКМ_РаботаСпециалиста</content>
+  <content>Report.ВКМ_РасчетыССотрудниками</content>
+  <content>Report.ВКМ_РасходЗапланированныхОтпусков</content>
+  <content>Report.ВКМ_АнализВыставленныхАктов</content>
+  <content>Role.ВКМ_ОтчетПоЗарплате</content>
+  <content>Role.ВКМ_ОтчетВыроботкаСпециалистов</content>
+  <content>Role.ВКМ_ОтчетАнализВыставленныхАктов</content>
+  <content>Role.ВКМ_РасходЗапланированныхОтпусков</content>
 </mdclass:Subsystem>

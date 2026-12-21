@@ -889,8 +889,8 @@
   <commonModules>CommonModule.ФайловаяСистемаСлужебныйКлиентСервер</commonModules>
   <commonModules>CommonModule.ФизическиеЛицаКлиентСервер</commonModules>
   <commonModules>CommonModule.ФизическиеЛицаКлиентСерверЛокализация</commonModules>
-  <commonModules>CommonModule.ВКМ_Телеграм</commonModules>
-  <commonModules>CommonModule.ВКМ_УведомленияВТелеграм</commonModules>
+  <commonModules>CommonModule.ВКМ_ТелеграмВызовСервера</commonModules>
+  <commonModules>CommonModule.ВКМ_УведомленияВТелеграмВызовСервера</commonModules>
   <commonModules>CommonModule.ВКМ_МассовоеСозданиеДокументаРеализацииВызовСервера</commonModules>
   <exchangePlans>ExchangePlan.ОбновлениеИнформационнойБазы</exchangePlans>
   <xDTOPackages>XDTOPackage.ApdexExport</xDTOPackages>

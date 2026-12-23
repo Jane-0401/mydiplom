@@ -21,67 +21,81 @@
 			</role>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>СуммаКОплатеОстаток</dataPath>
-			<field>СуммаКОплатеОстаток</field>
-		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>Номенклатура</dataPath>
-			<field>Номенклатура</field>
-		</field>
-		<field xsi:type="DataSetFieldField">
-			<dataPath>Сумма</dataPath>
-			<field>Сумма</field>
+			<dataPath>СуммаОстаток</dataPath>
+			<field>СуммаОстаток</field>
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Сумма</v8:content>
+					<v8:content>Сумма остаток</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Факт</dataPath>
+			<field>Факт</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Факт</v8:content>
 				</v8:item>
 			</title>
 		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ
-	РеализацияТоваровУслугУслуги.Номенклатура КАК Номенклатура,
-	СУММА(РеализацияТоваровУслугУслуги.Сумма) КАК Сумма,
-	РеализацияТоваровУслугУслуги.Ссылка.Контрагент КАК Контрагент,
-	РеализацияТоваровУслугУслуги.Ссылка.Договор КАК Договор
+	ВКМ_ВыполненныеКлиентуРаботыОстатки.Клиент КАК Клиент,
+	ВКМ_ВыполненныеКлиентуРаботыОстатки.Договор КАК Договор,
+	СУММА(ВКМ_ВыполненныеКлиентуРаботыОстатки.КоличествоЧасовОстаток) КАК ЧасовОстаток,
+	СУММА(ВКМ_ВыполненныеКлиентуРаботыОстатки.СуммаКОплатеОстаток) КАК СуммаОстаток,
+	0 КАК Факт
 ПОМЕСТИТЬ ВТ_Данные
+ИЗ
+	РегистрНакопления.ВКМ_ВыполненныеКлиентуРаботы.Остатки(&amp;ДатаОкончания,) КАК ВКМ_ВыполненныеКлиентуРаботыОстатки
+СГРУППИРОВАТЬ ПО
+	ВКМ_ВыполненныеКлиентуРаботыОстатки.Клиент,
+	ВКМ_ВыполненныеКлиентуРаботыОстатки.Договор
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	РеализацияТоваровУслугУслуги.Ссылка.Контрагент,
+	РеализацияТоваровУслугУслуги.Ссылка.Договор,
+	0,
+	0,
+	СУММА(РеализацияТоваровУслугУслуги.Сумма)
 ИЗ
 	Документ.РеализацияТоваровУслуг.Услуги КАК РеализацияТоваровУслугУслуги
 ГДЕ
 	РеализацияТоваровУслугУслуги.Ссылка.Проведен
-	И РеализацияТоваровУслугУслуги.Ссылка.Дата МЕЖДУ НАЧАЛОПЕРИОДА(&amp;ТекущаяДата, МЕСЯЦ) И КОНЕЦПЕРИОДА(&amp;ТекущаяДата,
-		МЕСЯЦ)
 	И РеализацияТоваровУслугУслуги.Номенклатура В
 		(ВЫБРАТЬ
-			Константы.ВКМ_НоменклатураРаботыСпециалиста
+			К.Значение
 		ИЗ
-			Константы)
+			Константа.ВКМ_НоменклатураРаботыСпециалиста КАК К)
+	И РеализацияТоваровУслугУслуги.Ссылка.Дата МЕЖДУ &amp;ДатаНачала И &amp;ДатаОкончания
 СГРУППИРОВАТЬ ПО
-	РеализацияТоваровУслугУслуги.Номенклатура,
 	РеализацияТоваровУслугУслуги.Ссылка.Контрагент,
 	РеализацияТоваровУслугУслуги.Ссылка.Договор
 ;
 
 ////////////////////////////////////////////////////////////////////////////////
 ВЫБРАТЬ
-	ВКМ_ВыполненныеКлиентуРаботыОстатки.Договор КАК Договор,
-	ВКМ_ВыполненныеКлиентуРаботыОстатки.Клиент КАК Клиент,
-	ВКМ_ВыполненныеКлиентуРаботыОстатки.СуммаКОплатеОстаток КАК СуммаКОплатеОстаток,
-	ВТ_Данные.Номенклатура КАК Номенклатура,
-	ВТ_Данные.Сумма КАК Сумма
+	ВТ_Данные.Клиент КАК Клиент,
+	ВТ_Данные.Договор КАК Договор,
+	СУММА(ВТ_Данные.СуммаОстаток) КАК СуммаОстаток,
+	СУММА(ВТ_Данные.Факт) КАК Факт
 ИЗ
-	РегистрНакопления.ВКМ_ВыполненныеКлиентуРаботы.Остатки(&amp;КонецМесяца,) КАК ВКМ_ВыполненныеКлиентуРаботыОстатки
-		ЛЕВОЕ СОЕДИНЕНИЕ ВТ_Данные КАК ВТ_Данные
-		ПО ВКМ_ВыполненныеКлиентуРаботыОстатки.Договор = ВТ_Данные.Договор
-		И ВКМ_ВыполненныеКлиентуРаботыОстатки.Клиент = ВТ_Данные.Контрагент</query>
+	ВТ_Данные КАК ВТ_Данные
+СГРУППИРОВАТЬ ПО
+	ВТ_Данные.Клиент,
+	ВТ_Данные.Договор</query>
 	</dataSet>
 	<totalField>
-		<dataPath>Сумма</dataPath>
-		<expression>Сумма(Сумма)</expression>
+		<dataPath>СуммаОстаток</dataPath>
+		<expression>Сумма(СуммаОстаток)</expression>
 	</totalField>
 	<totalField>
-		<dataPath>СуммаКОплатеОстаток</dataPath>
-		<expression>Сумма(СуммаКОплатеОстаток)</expression>
+		<dataPath>Факт</dataPath>
+		<expression>Сумма(Факт)</expression>
 	</totalField>
 	<parameter>
 		<name>Период</name>
@@ -100,11 +114,11 @@
 		<useRestriction>false</useRestriction>
 	</parameter>
 	<parameter>
-		<name>КонецМесяца</name>
+		<name>ДатаОкончания</name>
 		<title xsi:type="v8:LocalStringType">
 			<v8:item>
 				<v8:lang>ru</v8:lang>
-				<v8:content>Конец месяца</v8:content>
+				<v8:content>Дата окончания</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -114,14 +128,14 @@
 			</v8:DateQualifiers>
 		</valueType>
 		<useRestriction>true</useRestriction>
-		<expression>ТекущаяДата()</expression>
+		<expression>КонецПериода(ТекущаяДата(), "Месяц")</expression>
 	</parameter>
 	<parameter>
-		<name>ТекущаяДата</name>
+		<name>ДатаНачала</name>
 		<title xsi:type="v8:LocalStringType">
 			<v8:item>
 				<v8:lang>ru</v8:lang>
-				<v8:content>Текущая дата</v8:content>
+				<v8:content>Дата начала</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -131,7 +145,7 @@
 			</v8:DateQualifiers>
 		</valueType>
 		<useRestriction>true</useRestriction>
-		<expression>ТекущаяДата()</expression>
+		<expression>НачалоПериода(ТекущаяДата(), "Месяц")</expression>
 	</parameter>
 	<settingsVariant>
 		<dcsset:name>Основной</dcsset:name>
@@ -145,21 +159,12 @@
 					<dcsset:field>Договор</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Номенклатура</dcsset:field>
+					<dcsset:field>СуммаОстаток</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>СуммаКОплатеОстаток</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Сумма</dcsset:field>
+					<dcsset:field>Факт</dcsset:field>
 				</dcsset:item>
 			</dcsset:selection>
-			<dcsset:dataParameters>
-				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-					<dcscor:parameter>КонецМесяца</dcscor:parameter>
-					<dcsset:userSettingID>8dc6f7e3-7ce6-4239-b7fc-0f7474bfa949</dcsset:userSettingID>
-				</dcscor:item>
-			</dcsset:dataParameters>
 			<dcsset:outputParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>Заголовок</dcscor:parameter>
@@ -176,33 +181,12 @@
 				</dcscor:item>
 			</dcsset:outputParameters>
 			<dcsset:item xsi:type="dcsset:StructureItemGroup">
-				<dcsset:groupItems>
-					<dcsset:item xsi:type="dcsset:GroupItemField">
-						<dcsset:field>Клиент</dcsset:field>
-						<dcsset:groupType>Items</dcsset:groupType>
-						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
-					</dcsset:item>
-				</dcsset:groupItems>
 				<dcsset:order>
 					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
 				</dcsset:order>
 				<dcsset:selection>
 					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
 				</dcsset:selection>
-				<dcsset:item xsi:type="dcsset:StructureItemGroup">
-					<dcsset:order>
-						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
-					</dcsset:order>
-					<dcsset:selection>
-						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
-					</dcsset:selection>
-					<dcsset:outputParameters>
-						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-							<dcscor:parameter>РасположениеПолейГруппировки</dcscor:parameter>
-							<dcscor:value xsi:type="dcsset:DataCompositionGroupFieldsPlacement">Separately</dcscor:value>
-						</dcscor:item>
-					</dcsset:outputParameters>
-				</dcsset:item>
 			</dcsset:item>
 		</dcsset:settings>
 	</settingsVariant>
